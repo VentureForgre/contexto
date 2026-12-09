@@ -255,7 +255,7 @@ def test_each_jobs_step_conditions_are_exactly_the_expected_ones():
     unconditional = [name for name in first if name not in dict(_conditions("release"))]
     assert unconditional == [
         "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "- uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+        "- uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
         "- name: Put the pinned Python first on PATH for the build",
         "- name: Compute the next version from Conventional Commits",
     ]
@@ -312,7 +312,7 @@ def test_the_pypi_jobs_checkout_download_and_tool_check_line_by_line():
         "persist-credentials: false",
     ]
     assert steps[1] == [
-        "- uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7",
+        "- uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
         "with:",
         'version: "0.13.7"',
         "enable-cache: false",

@@ -415,7 +415,7 @@ self-hosted runner. A self-hosted runner on a public repository would let a fork
 run code on that machine.
 
 Third-party actions are pinned by commit SHA, with the release tag in a comment:
-`actions/checkout` v7.0.1, `astral-sh/setup-uv` v10.2.0, and `actions/attest-build-provenance`
+`actions/checkout` v7.0.1, `astral-sh/setup-uv` v10.4.0, and `actions/attest-build-provenance`
 v4.2.2. The `pypi` job adds no action. To update one, resolve the new tag's commit
 (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`) and update the SHA and the comment together.
 uv itself is pinned in every `setup-uv` step (`version: "0.13.7"`); keep it inside the `uv_build`
