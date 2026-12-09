@@ -35,7 +35,7 @@ jobs:
       # Ruff is pinned so a new release cannot fail CI on code that did not change. The rules are in
       # pyproject.toml. `ruff format --check` is not run: it would rewrite most files.
       - name: Lint with Ruff
-        run: uvx ruff@0.17.2 check .
+        run: uvx ruff@0.17.6 check .
 
   test:
     name: test (${{ matrix.os }}, Python ${{ matrix.python }})

@@ -89,7 +89,7 @@ compaction never fires, and accuracy equals full context.
   - Not verified: the OIDC exchange with PyPI and whether PyPI accepts the name (both need the
     owner's account), and a reattach on a Linux runner.
 - CI and releases run on GitHub-hosted runners (PR #213): Python 3.12 to 3.15 on Ubuntu, 3.12 and
-  3.15 on macOS, and Ruff lint (`uvx ruff@0.17.2 check .`; `ruff format` is not enforced). `ci` is a
+  3.15 on macOS, and Ruff lint (`uvx ruff@0.17.6 check .`; `ruff format` is not enforced). `ci` is a
   required check in the main ruleset, and workflow runs on fork pull requests need approval for all
   external contributors (D42). GitHub private vulnerability reporting, which `SECURITY.md` points
   to, is on.

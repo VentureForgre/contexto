@@ -32,7 +32,7 @@ the installer records in the distribution's `direct_url.json`:
 
 ```sh
 uv run --with pytest pytest -q        # the whole suite, about 4 minutes
-uvx ruff@0.17.2 check .               # lint, with the rules in pyproject.toml
+uvx ruff@0.17.6 check .               # lint, with the rules in pyproject.toml
 uv build                              # the sdist and wheel, into dist/
 bash .github/scripts/install-check.sh 3.12   # install the built wheel and sdist, run the command
 bash .github/scripts/package-check.sh        # twine check, metadata, the rendered PyPI description
@@ -91,7 +91,7 @@ The suite runs on macOS and Linux. Windows is not supported (see [Platforms](doc
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request:
 
-- `lint`: `uvx ruff@0.17.2 check .`. `ruff format` is not enforced.
+- `lint`: `uvx ruff@0.17.6 check .`. `ruff format` is not enforced.
 - `test`: `uv run --with pytest==9.1.1 pytest` and `uv build`, on Python 3.12, 3.13, 3.14 and 3.15
   on Ubuntu, and on 3.12 and 3.15 on macOS.
 - `install`: `.github/scripts/install-check.sh`, on the same Pythons and systems as `test`. It builds
