@@ -12,7 +12,7 @@ least a patch, and `docs:`, `test:`, `build:`, `ci:`, `chore:` and `refactor:` n
 ## How it was tested
 
 - [ ] `uv run --with pytest pytest -q` passes
-- [ ] `uvx ruff@0.17.2 check .` passes
+- [ ] `uvx ruff@0.17.6 check .` passes
 - [ ] A test that fails without this change, for a bug fix
 
 ## Notes
