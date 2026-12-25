@@ -1,6 +1,7 @@
 # Contexto status
 
-Updated 2026-11-15 by claude (D67: PyPI as `contexto-proxy`, releases cut by hand and `install.sh`,
+Updated 2026-12-25 (v0.6.0 released on GitHub and as `contexto-proxy` on PyPI, PR #309). Before that,
+2026-11-15 (D67: PyPI as `contexto-proxy`, releases cut by hand and `install.sh`,
 PRs #253, #256, #260, #270, #278 and #280). Before that, 2026-11-14 (D64: let the user see Contexto
 working, PRs #257, #258, #263, #276, #261, #283 and #290, and the D64 entry in `docs/DECISIONS.md`),
 and earlier the same day (D63: in-turn paging, the replay harness PR #268 and the engine PR #274,
@@ -59,9 +60,8 @@ compaction never fires, and accuracy equals full context.
 - Tested CLI versions (`TESTED_VERSIONS`): Claude Code 2.1.302, 2.1.310, 2.1.314 and 2.1.318;
   codex-cli 0.154.0, 0.163.0 and 0.166.0 (D56). 2.1.318 has the full live acceptance; 2.1.314 and
   0.166.0 the zero-spend routine only.
-- The repository is public (D42) and MIT licensed (D43). Releases are on GitHub; publishing to
-  PyPI as `contexto-proxy` is built and switched off until the owner registers the trusted
-  publisher (D67, next item). Tracked files were scrubbed at `HEAD` of the owner's proxy
+- The repository is public (D42) and MIT licensed (D43). Releases are on GitHub and,
+  from v0.6.0 on, on PyPI as `contexto-proxy` (D67, next item). Tracked files were scrubbed at `HEAD` of the owner's proxy
   hostname, another private repository's name, statements about the owner's own accounts and plans,
   and the self-hosted runner's machine name; history was not rewritten. On 2026-11-06, with the
   owner's approval, 197 old branches were deleted (QA had found the hostname on 197 of 232 public
@@ -72,13 +72,13 @@ compaction never fires, and accuracy equals full context.
 - Install, PyPI and release cadence (D67, 2026-11-13 to 2026-11-15; PRs #253, #256, #260, #270,
   #278, #280):
   - The distribution is `contexto-proxy` (the PyPI project `contexto` is unrelated); the command
-    and import name stay `contexto`. Nothing is on PyPI yet. The `pypi` job of `release.yml`
-    publishes by trusted publishing, with no token, once the owner has registered the pending
-    publisher and set `PYPI_PUBLISH_ENABLED` (`docs/pypi-publishing.md`). The GitHub environment
+    and import name stay `contexto`. v0.6.0 is the first version on PyPI (2026-12-25). The `pypi`
+    job of `release.yml` publishes by trusted publishing, with no token, while
+    `PYPI_PUBLISH_ENABLED` is `true` (`docs/pypi-publishing.md`). The GitHub environment
     `pypi` exists, limited to `main`, administrator bypass off.
   - Merging no longer releases. A release is a manual run of `release.yml` from `main`, batched,
-    and needs a `CHANGELOG.md` section for its version (`RELEASING.md`). `main` holds unreleased
-    `feat` commits, so the next release is v0.6.0, the first with `contexto_proxy-` file names.
+    and needs a `CHANGELOG.md` section for its version (`RELEASING.md`). v0.6.0 is the
+    first with `contexto_proxy-` file names.
   - `install.sh` is the one-line install and upgrade; the README names the release version in
     one line. `contexto --version` names the revision of a git install.
   - CI also installs the built wheel and sdist on every Python and OS of the matrix and checks
@@ -86,8 +86,7 @@ compaction never fires, and accuracy equals full context.
     pass), five of them the JSON nesting limit. WSL is untested and not claimed.
   - A reattach refuses a tag that is not on `main`'s first-parent chain, and rebuilds the same
     sdist bytes (gzip level 9, uv's Python 3.12 in both jobs; shown on macOS only).
-  - Not verified: the OIDC exchange with PyPI and whether PyPI accepts the name (both need the
-    owner's account), and a reattach on a Linux runner.
+  - Not verified: a reattach on a Linux runner.
 - CI and releases run on GitHub-hosted runners (PR #213): Python 3.12 to 3.15 on Ubuntu, 3.12 and
   3.15 on macOS, and Ruff lint (`uvx ruff@0.17.6 check .`; `ruff format` is not enforced). `ci` is a
   required check in the main ruleset, and workflow runs on fork pull requests need approval for all
@@ -955,11 +954,7 @@ Needs the owner:
   approval. The same run would be the first live look at
   the new pin guidance (only the user's own words are pinned) and at the main-conversation evidence
   on a real CLI; a Codex session would check the structured reply Codex is believed to pass back.
-- PyPI (D67): register the pending publisher on pypi.org (PyPI Project Name `contexto-proxy`,
-  Owner `VentureForgre`, Repository name `contexto`, Workflow name `release.yml`, Environment name
-  `pypi`), set the repository variable `PYPI_PUBLISH_ENABLED` to `true`, and cut v0.6.0 soon
-  after. Until the first upload the name is unregistered, so anyone can take it, and the README
-  and `docs/install.md` already name it. Steps: `docs/pypi-publishing.md`. Optional: a required
+- PyPI (D67): v0.6.0 is published. Optional: a required
   reviewer on the `pypi` environment, a tag ruleset on `v*`, squash as the only merge method in
   the `main` ruleset (D67), and a public tap repository for the draft Homebrew formula in
   `docs/install.md`.

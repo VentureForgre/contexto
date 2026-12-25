@@ -228,7 +228,6 @@ that enforces preserved thinking may refuse. Switch it off between turns when yo
   Contexto follows is the documented one, and a test upstream that enforces it accepts every request;
   `docs/DECISIONS.md` D63 gives the live check. If a tool loop fails with a 400 that says a
   thinking block is "bound to a different conversation", turn in-turn paging off and report it.
-- Codex is not covered.
 - If the session store fails while a batch writes its pages (a full disk, for example), the request
   is sent unpaged and the session enters degraded mode. Each later request of the loop that is over
   the trigger tries the store again; the first that succeeds leaves degraded mode and pages. A turn

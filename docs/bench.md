@@ -25,9 +25,7 @@ could not be repeated by anyone outside. The decision record is D66 in
 ## Quick start
 
 The benchmark ships in the package, with no runtime dependency beyond Python's standard library. It
-is on `main` and not yet in a release: v0.5.24, the latest release, does not have it, and releases
-are cut by hand and batched ([RELEASING.md](../RELEASING.md), D67). From a release that has it, run
-the commands as shown. From a checkout, put `uv run` in front of each one (`uv run contexto bench
+is in v0.6.0 and later. From an installed release, run the commands as shown. From a checkout, put `uv run` in front of each one (`uv run contexto bench
 --replay`). A live run refuses an `--out` inside a git work tree, so that results are not committed
 before anyone has looked at them: from a checkout, give it a directory outside, such as `--out
 ../bench-haiku`, or pass `--allow-git-out` to keep it inside on purpose.

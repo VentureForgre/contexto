@@ -1,8 +1,8 @@
 # Turning on PyPI publishing
 
 Contexto's release workflow can publish each release to PyPI as `contexto-proxy` (D67). The
-command and the import name stay `contexto`. Publishing is off until the repository owner does the
-steps on this page. Step 2 needs the owner's PyPI account. Steps 3 and 4 change the repository's
+command and the import name stay `contexto`. Publishing has been on since 2026-12-25, when
+v0.6.0 created the PyPI project. This page is how it was turned on. Step 2 needs the owner's PyPI account. Steps 3 and 4 change the repository's
 settings, which is the owner's decision.
 
 How the workflow publishes, and what it checks first, is in [RELEASING.md](../RELEASING.md#pypi).
