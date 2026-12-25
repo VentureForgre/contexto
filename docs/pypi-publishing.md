@@ -1,8 +1,8 @@
 # Turning on PyPI publishing
 
 Contexto's release workflow can publish each release to PyPI as `contexto-proxy` (D67). The
-command and the import name stay `contexto`. Publishing is off until the repository owner does the
-steps on this page. Step 2 needs the owner's PyPI account. Steps 3 and 4 change the repository's
+command and the import name stay `contexto`. Publishing has been on since 2026-12-25, when
+v0.6.0 created the PyPI project. This page is how it was turned on. Step 2 needs the owner's PyPI account. Steps 3 and 4 change the repository's
 settings, which is the owner's decision.
 
 How the workflow publishes, and what it checks first, is in [RELEASING.md](../RELEASING.md#pypi).
@@ -56,8 +56,8 @@ either has to go, remove the publisher on PyPI first.
 
 ## 2. Register the pending publisher on PyPI
 
-The project does not exist on PyPI yet, so the publisher is registered on the account, as a
-"pending" publisher. PyPI creates the project when the publisher is first used.
+Done on 2026-12-25. The project did not exist on PyPI then, so the publisher was registered on the
+account, as a "pending" publisher. PyPI creates the project when the publisher is first used.
 
 1. Sign in to <https://pypi.org> with the account that should own the project. The account needs
    two-factor authentication.
@@ -160,11 +160,11 @@ PyPI's server code does; the documentation does not say it).
 unavailable even if no project of that name appears: it conflicts with a module of the Python
 standard library; it is "too similar to an existing project, creating a risk of confusion"; an
 administrator has prohibited it; or another user has registered it and not published yet. The
-documentation does not say how similarity is measured, so only the first upload shows whether
-`contexto-proxy` is accepted. What is known:
+documentation does not say how similarity is measured, so only a first upload shows whether
+a name is accepted. PyPI accepted `contexto-proxy` on 2026-12-25. What was known before that:
 
 - `https://pypi.org/pypi/<name>/json` returned 404 on 2026-11-12 for `contexto-proxy`,
-  `contexto_proxy` and `contextoproxy`. No project has the name in any of those spellings.
+  `contexto_proxy` and `contextoproxy`. No project had the name in any of those spellings.
 - `contexto` is taken by an unrelated project (ConTexto 0.2.0), which is why the distribution was
   renamed.
 - `contexto-cli` and `ctxo` also returned 404 on that day. They are the fallbacks.

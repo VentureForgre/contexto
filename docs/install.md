@@ -147,8 +147,8 @@ passes `--python` with the first of `python3.15`, `python3.14`, `python3.13`, `p
 Each command below takes a release wheel. Set the version once:
 
 ```sh
-v=0.5.24      # the newest is on https://github.com/VentureForgre/contexto/releases
-wheel=contexto-$v-py3-none-any.whl          # after 0.5.24: contexto_proxy-$v-py3-none-any.whl
+v=0.6.0       # the newest is on https://github.com/VentureForgre/contexto/releases
+wheel=contexto_proxy-$v-py3-none-any.whl    # up to 0.5.24: contexto-$v-py3-none-any.whl
 url=https://github.com/VentureForgre/contexto/releases/download/v$v/$wheel
 ```
 
@@ -194,9 +194,8 @@ verified only when the files were uploaded by trusted publishing from that repos
 So a verified link means this repository's release workflow uploaded the release you see. It is
 checked once, at upload.
 
-If the page does not exist, no release has been published to PyPI. If the link is missing or is
-not in the verified group, the upload did not come from this repository. In both cases use the
-script or a release wheel.
+The first release there is 0.6.0. If the link is missing or is not in the verified group, the upload
+did not come from this repository: use the script or a release wheel.
 
 Releases under the name `contexto` were never published to PyPI. Never install `contexto` from
 PyPI: that is the unrelated library.
@@ -439,7 +438,7 @@ There is no Homebrew tap for Contexto. This is a draft formula for one. It has n
 and it has not been tested with `brew install`. Publishing it needs a new public repository,
 `VentureForgre/homebrew-tap`, which is the repository owner's to create.
 
-The formula builds a Python virtual environment from a release sdist. This one uses the v0.5.24
+The formula builds a Python virtual environment from a release sdist. This one uses the v0.6.0
 sdist, with its real URL and SHA-256:
 
 ```ruby
@@ -448,8 +447,8 @@ class Contexto < Formula
 
   desc "Local proxy that keeps Claude Code and Codex sessions under a token bound"
   homepage "https://github.com/VentureForgre/contexto"
-  url "https://github.com/VentureForgre/contexto/releases/download/v0.5.24/contexto-0.5.24.tar.gz"
-  sha256 "d367cc8813dbd2d55479d58437ae5e3d2b5ee79a1ddfa89a86533401bf0958db"
+  url "https://github.com/VentureForgre/contexto/releases/download/v0.6.0/contexto_proxy-0.6.0.tar.gz"
+  sha256 "7f3f822cc83d0b8688e62eb6cecad1b73fefd0c0f82bd65ac7d9c9f32a41311f"
   license "MIT"
 
   # The sdist's build backend is uv_build, which is a Rust program. Homebrew builds every
@@ -467,9 +466,8 @@ class Contexto < Formula
 end
 ```
 
-Once the sdist is named `contexto_proxy`, two lines change: `url` ends in
-`v<version>/contexto_proxy-<version>.tar.gz`, and `sha256` is that file's digest from the release's
-`SHA256SUMS`. The class stays `Contexto` and the file stays `Formula/contexto.rb`, so the formula
+For a newer release two lines change: `url`, and `sha256`, which is the sdist's digest from that
+release's `SHA256SUMS`. The class stays `Contexto` and the file stays `Formula/contexto.rb`, so the formula
 and the command keep the name `contexto`. Homebrew takes the version from the file name in `url`;
 if `brew info` shows the wrong one for the new name, add a `version` line.
 

@@ -1,14 +1,15 @@
 # Contexto status
 
-Updated 2026-11-15 by claude (D67: PyPI as `contexto-proxy`, releases cut by hand and `install.sh`,
+Updated 2026-12-25 (v0.6.0 released on GitHub and as `contexto-proxy` on PyPI, PR #309). Before that,
+2026-11-15 (D67: PyPI as `contexto-proxy`, releases cut by hand and `install.sh`,
 PRs #253, #256, #260, #270, #278 and #280). Before that, 2026-11-14 (D64: let the user see Contexto
 working, PRs #257, #258, #263, #276, #261, #283 and #290, and the D64 entry in `docs/DECISIONS.md`),
 and earlier the same day (D63: in-turn paging, the replay harness PR #268 and the engine PR #274,
-merged and not released, recorded in the docs PR #295), (D70: `contexto serve` for clients Contexto
-does not launch, PRs #271, #272, #275, #277, #293 and #294, merged and not released), and (D66: the
+released in v0.6.0, recorded in the docs PR #295), (D70: `contexto serve` for clients Contexto
+does not launch, PRs #271, #272, #275, #277, #293 and #294, released in v0.6.0), and (D66: the
 benchmark `contexto bench`, PRs #255, #262, #264, #269, #273, #289 and #286, recorded in the docs PR
-#282). Before that, 2026-11-13 (D69, project memory: PR #279 and PR #287, both merged on `main`,
-unreleased), and 2026-11-12 (v0.5.24: the 2026-11-05 QA run and the fix round, PRs #232 to #250, D48
+#282). Before that, 2026-11-13 (D69, project memory: PR #279 and PR #287, both released
+in v0.6.0), and 2026-11-12 (v0.5.24: the 2026-11-05 QA run and the fix round, PRs #232 to #250, D48
 to D61, live acceptance run #4, deleting the v0.1.0 to v0.4.0 releases, D62, and the README rewrite,
 D68). Decisions taken and still open, with reasons:
 `docs/DECISIONS.md`. Every number below is measured unless marked otherwise.
@@ -35,7 +36,7 @@ compaction never fires, and accuracy equals full context.
   `contexto run codex` with no trust check, and no Host or Origin check on the proxy). The fix round
   (PRs #232 to #250, D48 to D61, v0.5.9 to v0.5.24) fixed all of them, each PR with two reviewer
   agents; details under "QA run and fix round" below.
-- Project memory (D69, PR #279 and PR #287, both merged on `main`, unreleased): a new session starts
+- Project memory (D69, PR #279 and PR #287, released in v0.6.0): a new session starts
   with the open obligations and active decisions the main conversation pinned in earlier sessions of
   the same project (the git repository it started in, a linked worktree or submodule being its own,
   else the directory), and can search and recall across earlier sessions of the project on request
@@ -49,7 +50,7 @@ compaction never fires, and accuracy equals full context.
   `CONTEXTO_PROJECT_MEMORY=0` turns it off. The pin guidance changed for every user (only the user's
   own words are pinned). Contract rule 19. Three review rounds; tested at zero spend only, no live
   model call. Guide: `docs/project-memory.md`.
-- Latest release: v0.5.24 (main d38e87d, 2026-11-06). Releases from v0.5.13 on carry `SHA256SUMS`
+- Latest release: v0.6.0 (main 00a2c789, 2026-12-25), on GitHub and PyPI. Releases from v0.5.13 on carry `SHA256SUMS`
   and a build provenance attestation (PR #233).
 - Tests: 3185 passed, 1 skipped, 1 xfailed on macOS, Python 3.13 (local run on PR #250's head before
   its review fixes, 2026-11-06; main d38e87d collects the same 3,187 tests). PR #250's final head
@@ -59,9 +60,8 @@ compaction never fires, and accuracy equals full context.
 - Tested CLI versions (`TESTED_VERSIONS`): Claude Code 2.1.302, 2.1.310, 2.1.314 and 2.1.318;
   codex-cli 0.154.0, 0.163.0 and 0.166.0 (D56). 2.1.318 has the full live acceptance; 2.1.314 and
   0.166.0 the zero-spend routine only.
-- The repository is public (D42) and MIT licensed (D43). Releases are on GitHub; publishing to
-  PyPI as `contexto-proxy` is built and switched off until the owner registers the trusted
-  publisher (D67, next item). Tracked files were scrubbed at `HEAD` of the owner's proxy
+- The repository is public (D42) and MIT licensed (D43). Releases are on GitHub and,
+  from v0.6.0 on, on PyPI as `contexto-proxy` (D67, next item). Tracked files were scrubbed at `HEAD` of the owner's proxy
   hostname, another private repository's name, statements about the owner's own accounts and plans,
   and the self-hosted runner's machine name; history was not rewritten. On 2026-11-06, with the
   owner's approval, 197 old branches were deleted (QA had found the hostname on 197 of 232 public
@@ -72,13 +72,13 @@ compaction never fires, and accuracy equals full context.
 - Install, PyPI and release cadence (D67, 2026-11-13 to 2026-11-15; PRs #253, #256, #260, #270,
   #278, #280):
   - The distribution is `contexto-proxy` (the PyPI project `contexto` is unrelated); the command
-    and import name stay `contexto`. Nothing is on PyPI yet. The `pypi` job of `release.yml`
-    publishes by trusted publishing, with no token, once the owner has registered the pending
-    publisher and set `PYPI_PUBLISH_ENABLED` (`docs/pypi-publishing.md`). The GitHub environment
+    and import name stay `contexto`. v0.6.0 is the first version on PyPI (2026-12-25). The `pypi`
+    job of `release.yml` publishes by trusted publishing, with no token, while
+    `PYPI_PUBLISH_ENABLED` is `true` (`docs/pypi-publishing.md`). The GitHub environment
     `pypi` exists, limited to `main`, administrator bypass off.
   - Merging no longer releases. A release is a manual run of `release.yml` from `main`, batched,
-    and needs a `CHANGELOG.md` section for its version (`RELEASING.md`). `main` holds unreleased
-    `feat` commits, so the next release is v0.6.0, the first with `contexto_proxy-` file names.
+    and needs a `CHANGELOG.md` section for its version (`RELEASING.md`). v0.6.0 is the
+    first with `contexto_proxy-` file names.
   - `install.sh` is the one-line install and upgrade; the README names the release version in
     one line. `contexto --version` names the revision of a git install.
   - CI also installs the built wheel and sdist on every Python and OS of the matrix and checks
@@ -86,8 +86,7 @@ compaction never fires, and accuracy equals full context.
     pass), five of them the JSON nesting limit. WSL is untested and not claimed.
   - A reattach refuses a tag that is not on `main`'s first-parent chain, and rebuilds the same
     sdist bytes (gzip level 9, uv's Python 3.12 in both jobs; shown on macOS only).
-  - Not verified: the OIDC exchange with PyPI and whether PyPI accepts the name (both need the
-    owner's account), and a reattach on a Linux runner.
+  - Not verified: a reattach on a Linux runner.
 - CI and releases run on GitHub-hosted runners (PR #213): Python 3.12 to 3.15 on Ubuntu, 3.12 and
   3.15 on macOS, and Ruff lint (`uvx ruff@0.17.6 check .`; `ruff format` is not enforced). `ci` is a
   required check in the main ruleset, and workflow runs on fork pull requests need approval for all
@@ -109,15 +108,14 @@ compaction never fires, and accuracy equals full context.
   (typos) and 92 percent (one extra word), and exact queries stayed at 15 of 15. False hits stayed
   at 0 of 16. A miss now takes 0.6 to 1.4 s instead of an empty answer at 0.3 to 0.6 s; strict
   hits are unchanged (D65 gives the latency in full). Guide: `docs/search.md`.
-- In-turn paging (D63, PRs #268 and #274, merged as f7c0f67c and ea2e1dc8, not released: releases
-  are cut by hand and batched since D67, and D63's CHANGELOG entry is under `## Unreleased`): inside
-  a Claude Code tool loop the proxy now pages in place, in batches, so a long loop or a subagent
+- In-turn paging (D63, PRs #268 and #274, merged as f7c0f67c and ea2e1dc8, released in v0.6.0): inside
+  a tool loop the proxy now pages in place, in batches, so a long loop or a subagent
   stays under the bound. It supersedes D17's "never page inside a turn" (contract rule 5). In the
   replay harness the largest request of the 120-round loop fell from 812,479 to 108,417 tokens at
-  bound 150,000, with 0 `over_bound` in every scenario. Codex is not covered. Tested at zero spend
+  bound 150,000, with 0 `over_bound` in every scenario. Codex tool loops are paged too (#302). Tested at zero spend
   only: whether an enforcing account accepts the in-loop thinking strip is under "Needs the owner".
   Guide: `docs/in-turn-paging.md`; numbers under "In-turn paging (D63)" below.
-- `contexto serve` (D70, PRs #271, #272, #275, #277, #293, #294, unreleased): the engine as a standing service on
+- `contexto serve` (D70, PRs #271, #272, #275, #277, #293, #294, released in v0.6.0): the engine as a standing service on
   `127.0.0.1:7837` for Claude Code clients Contexto does not launch (the IDE extensions, the desktop
   app, the Agent SDK, `claude -p` in CI). It requires a token in the base URL path, routes each
   Claude Code session to its own store, gives those clients Contexto's tools through
@@ -129,7 +127,7 @@ compaction never fires, and accuracy equals full context.
   Claude Code 2.1.322 decodes them (malformed UTF-16LE, bad UTF-8), a refused upstream is never
   echoed, and a base path that is not ASCII is percent-encoded as Claude Code sends it (#294).
   Guides: `docs/serve.md`, `docs/dialect.md`.
-- Seeing Contexto work (D64, PRs #257, #258, #263, #276, #261, #283, #290, unreleased):
+- Seeing Contexto work (D64, PRs #257, #258, #263, #276, #261, #283, #290, released in v0.6.0):
   `contexto stats` (the peak prompt against the bound, pages, recalls and searches, store faults;
   `--last-run`, `--json`) and a short summary of the run when the CLI exits (`--quiet` or
   `CONTEXTO_QUIET=1` drops it); degraded mode and other store faults shown at exit and in
@@ -910,17 +908,16 @@ D53 (#239, v0.5.16), D57 (#241, v0.5.17), D58 (#235, v0.5.19), D54 (#236, v0.5.2
 the replay fix (#247) in v0.5.21, D59 (#246, v0.5.22), D60 (#248, v0.5.23), the docs pass (#249) and
 D61 (#250, v0.5.24). Live acceptance run #4 passed on v0.5.20. Left: the open follow-ups above.
 
-D64 (seeing Contexto work): merged in PRs #257, #258, #263, #276, #261, #283 and #290, unreleased;
-recorded in `docs/DECISIONS.md`. Left: the open items listed under "Open follow-ups", and a release,
-which is the maintainer's call.
+D64 (seeing Contexto work): merged in PRs #257, #258, #263, #276, #261, #283 and #290, released in
+v0.6.0; recorded in `docs/DECISIONS.md`. Left: the open items listed under "Open follow-ups".
 
-D69 (project memory): both pull requests are merged on `main`, unreleased. The first, #279
+D69 (project memory): both pull requests are released in v0.6.0. The first, #279
 (carry-over, rule 19, the off switch, the start line, `contexto project show|forget`), and the
 second, #287 (search and recall across a project's earlier sessions: `scope: "project"`, `session`,
 `--project`, `--from`, with the zero-spend measurements; merged at `152499e6`), are both on `main`.
 Left: D69's live check under "Needs the owner".
 
-D63 (in-turn paging): merged (#268, #274), unreleased. Left: its live check (under "Needs the
+D63 (in-turn paging): merged (#268, #274), released in v0.6.0. Left: its live check (under "Needs the
 owner") and its follow-ups above.
 
 Measured candidates deliberately not pursued (each would need a live run or new evidence):
@@ -955,11 +952,7 @@ Needs the owner:
   approval. The same run would be the first live look at
   the new pin guidance (only the user's own words are pinned) and at the main-conversation evidence
   on a real CLI; a Codex session would check the structured reply Codex is believed to pass back.
-- PyPI (D67): register the pending publisher on pypi.org (PyPI Project Name `contexto-proxy`,
-  Owner `VentureForgre`, Repository name `contexto`, Workflow name `release.yml`, Environment name
-  `pypi`), set the repository variable `PYPI_PUBLISH_ENABLED` to `true`, and cut v0.6.0 soon
-  after. Until the first upload the name is unregistered, so anyone can take it, and the README
-  and `docs/install.md` already name it. Steps: `docs/pypi-publishing.md`. Optional: a required
+- PyPI (D67): v0.6.0 is published. Optional: a required
   reviewer on the `pypi` environment, a tag ruleset on `v*`, squash as the only merge method in
   the `main` ruleset (D67), and a public tap repository for the draft Homebrew formula in
   `docs/install.md`.
@@ -1027,7 +1020,7 @@ Needs the owner:
   claude-opus-5-5 they were not reported here; the one Opus series on 2026-10-15 also reported none,
   with crossing unknown. 1,159,358 tokens.
 
-## Known limitations (v0.5.24 and unreleased main)
+## Known limitations (v0.6.0)
 
 - Claude acceptance ran on two models, claude-haiku-5-5 (Claude Code 2.1.301 and 2.1.318) and
   claude-opus-5-5 (2.1.302, with a `mcp__contexto` allow rule before D44), at one bound (150,000)
@@ -1061,12 +1054,11 @@ Needs the owner:
   pre-send check is then the only bound check, and a head denser than the 3.5 text seed is estimated
   low, so tool-loop requests can go over the bound unflagged (D61: 12 of 32 synthetic Codex sessions;
   445 requests in reviewer A's 1,440).
-- Project memory (D69, PR #279, unreleased): only records the proxy saw the main conversation make
+- Project memory (D69, PR #279, released in v0.6.0): only records the proxy saw the main conversation make
   are carried. A pin whose reply never reaches a later main request (the session ends right after
-  it), a Codex code-mode pin, and every pin of v0.5.24 and earlier are not, so project memory starts
-  empty. Codex sessions give nothing: on codex-cli 0.163.0 the model calls Contexto's tools through
-  code mode's `exec`, which the confirmation does not read, so a Codex session's pins are never
-  carried and its closures of carried records count only in it (not checked on 0.166.0 or live). A
+  it), a Codex code-mode pin made in an `exec` call that does anything else, and every pin of v0.5.24 and earlier are not, so project memory starts
+  empty. A Codex session's pins and closures count since #302, from direct tool calls and from `exec`
+  calls that only pin or close (not checked live). A
   conversation that took main by `more_turn_starts` (a subagent without `X-Claude-Code-Agent-Id`, a
   Codex child) is not trusted. `main_records` is a user-editable list in `meta.json`, a record of
   what the proxy saw, not an integrity guarantee. Text injected into the main
@@ -1165,15 +1157,14 @@ Needs the owner:
   budget is under 25,000, assuming a fixed overhead of 28,000 for Claude Code (measured 18,641 to
   27,925 on 2.1.314 with tool search on) and 19,000 for Codex. Use a larger bound for OpenRig
   seat-sized heads (O3).
-- In-turn paging (D63, on `main`, unreleased) keeps a Claude Code tool loop under the bound in every
+- In-turn paging (D63, released in v0.6.0) keeps a tool loop under the bound in every
   replay scenario. Every forwarded request is still checked before it is sent (D49): `over_bound`
   with `in_tool_loop: true` means, for example, that in-turn paging had nothing left to page
-  (`in_turn_exhausted`), is off, is not available (Codex), was outrun by output denser than its
+  (`in_turn_exhausted`), is off, was outrun by output denser than its
   count at a tight bound, or that the engine is degraded (rule 14); at a turn start it goes with
   `bound_too_small` or means the sizing did not hold. Its limits:
-  - Codex is unchanged: a Codex tool loop is sent whole, as at v0.5.24, and can pass the bound.
-  - v0.5.24, the latest release, does not have in-turn paging: a Claude Code tool loop there is sent
-    whole and can pass the bound, as the README says.
+  - v0.5.24 and earlier do not have in-turn paging: a tool loop there is sent whole and can pass the
+    bound.
   - At a tight bound (bound 60,000 with a 20,000-token head, or a 92,000-token head at 150,000) a
     new result is read once only if the request fits with it counted at 1.5 bytes a token; a denser
     result can go over: 50 KB results at 1.2 bytes a token reached 64,184 of 60,000, logged

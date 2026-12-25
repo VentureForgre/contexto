@@ -5,9 +5,9 @@
 What Contexto does not do, and where its measurements stop. The [README](../README.md#known-limitations)
 has the short list; this is the full one.
 
-- **Tool loops.** On `main` (not v0.5.24), Contexto pages inside a Claude Code tool loop, and its
+- **Tool loops.** Contexto pages inside a Claude Code or Codex tool loop, and its
   limits are in [In-turn paging](in-turn-paging.md#limits): among them, the thinking it strips has
-  not been checked against the live API. On Codex, with in-turn paging off, or on v0.5.24, a tool
+  not been checked against the live API. With in-turn paging off, a tool
   loop that grows past the bound is sent as is and logged `over_bound` with `in_tool_loop: true`. The next turn start rotates. A turn start can also go over: when the bound is too small for the fixed
   overhead and the new prompt together (logged `bound_too_small`, or `pdf_allowance` when a PDF
   counted high is the reason), while the store cannot be read or written (no rotation until it
@@ -56,8 +56,7 @@ has the short list; this is the full one.
   one-line reply that states its value.
 - **Search cost.** The first search of each MCP process reads every page once (1.6 s at 6,000
   synthetic pages). Each query word scans the search text once, so a long query with matches costs
-  more, and the up to 53 pages one search shows are read in full with no size cap. On `main`
-  (unreleased, D65), a query that no turn holds every word of also runs the approximate fallback:
+  more, and the up to 53 pages one search shows are read in full with no size cap. A query that no turn holds every word of also runs the approximate fallback:
   at 6,000 pages such a miss took 0.6 to 1.4 s, against 0.3 to 0.6 s for the empty answer before
   (2.2 to 3.7 times), and its reply shows 3 pages in detail and lists 10 more
   ([search.md](search.md)).
@@ -71,14 +70,16 @@ has the short list; this is the full one.
   with `-c analytics.enabled=false` and `-c features.plugins=false`. Interactive Codex launches
   pass `--no-daemon` (from Codex 0.156.0 on), so `codex agents` is refused unless `--remote` is
   given.
-- **Project memory (on `main`).** Only records the proxy saw the main conversation pin are carried
+- **Project memory.** Only records the proxy saw the main conversation pin are carried
   across sessions of the same project. Pins made before v0.6.0, pins whose reply never reaches a
-  later main request, Codex code-mode pins, and verified facts are not carried. Pruning the session
+  later main request, Codex code-mode pins made in an `exec` call that does anything else, and verified facts are not carried. Pruning the session
   that closed a record brings the record back; each git worktree and submodule is its own project;
   and no live model call has yet checked how models act on carried records
   ([Project memory](project-memory.md)).
-- **`contexto serve` (on `main`).** Loopback-only, single-user, and Claude Code's Messages API
-  only (Codex `/responses`, Chat Completions, and Bedrock/Vertex paths are forwarded unchanged).
+- **`contexto serve`.** Single-user, and it listens only on `127.0.0.1`: `--allow-host` accepts another
+  `Host` header (such as `host.docker.internal`), not connections from other machines. Chat Completions
+  and Gemini requests are not paged inside a running turn, and Bedrock request paths are forwarded
+  unchanged, with no bound.
   Not yet confirmed live inside an IDE extension, the desktop app, the TypeScript SDK, a GitHub
   Action, a claude.ai OAuth login, or on Linux with a real client ([Serve](serve.md)).
 - **Main conversation tracking and resume.** Main follows Claude Code's session id (measured on
