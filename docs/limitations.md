@@ -76,8 +76,10 @@ has the short list; this is the full one.
   that closed a record brings the record back; each git worktree and submodule is its own project;
   and no live model call has yet checked how models act on carried records
   ([Project memory](project-memory.md)).
-- **`contexto serve`.** Single-user, and loopback-only unless you allow other hosts. Chat
-  Completions and Gemini requests are not paged inside a running turn.
+- **`contexto serve`.** Single-user, and it listens only on `127.0.0.1`: `--allow-host` accepts another
+  `Host` header (such as `host.docker.internal`), not connections from other machines. Chat Completions
+  and Gemini requests are not paged inside a running turn, and Bedrock request paths are forwarded
+  unchanged, with no bound.
   Not yet confirmed live inside an IDE extension, the desktop app, the TypeScript SDK, a GitHub
   Action, a claude.ai OAuth login, or on Linux with a real client ([Serve](serve.md)).
 - **Main conversation tracking and resume.** Main follows Claude Code's session id (measured on

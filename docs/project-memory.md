@@ -93,8 +93,7 @@ starts a conversation that is carried.
 In Codex, a new conversation in a reused session (`contexto run --session ID
 codex` with a new prompt) is never trusted, because a Codex child conversation cannot be told apart
 from it; a new Codex session is. A Codex child conversation whose first prompt is the same as a
-trusted conversation's is that conversation to the proxy, before and after a restart; on codex-cli
-0.163.0 that changes nothing, since a Codex session's pins are never carried. A conversation also
+trusted conversation's is that conversation to the proxy, before and after a restart. A conversation also
 becomes trusted when it became the main
 one after `/clear`, `/resume`, a compaction, or a side request that came first. After a restart, one
 that takes over after a side request, after `/clear` or by `/resume` is trusted only when the rules
@@ -120,7 +119,7 @@ Not carried:
 
 - pins made by a subagent or a side request, or by a conversation that became the main one only by
   having more turn starts (above);
-- pins made in a Codex session (see the top of this page);
+- pins a Codex session makes in an `exec` call that does anything else (see the top of this page);
 - a pin whose reply never reached a later request of the main conversation, for example because the
   session ended right after it;
 - verified facts (events, artifacts, references): their file sources are paths relative to the other
@@ -138,7 +137,7 @@ and sessions you took out with `contexto project forget`. It also closes or repl
 session that is running now, its own records included. A subagent can close an obligation of its own
 session for every session, as it could inside that session before project memory. A closure or
 `supersedes` that a subagent or side request makes of another session's record counts in its own
-session only, and so does one made in a Codex session.
+session only.
 
 Forgetting a session never reopens what it closed or replaced: the forget prompt says
 `what they closed or replaced stays closed or replaced`. Pruning is the one way a closed record
@@ -192,8 +191,7 @@ is cut at 500 characters (`... (N more characters; contexto_state shows it whole
 The model closes a carried obligation with `contexto_close` and replaces a carried decision with
 `contexto_pin` and `supersedes`, as for its own records. The closure or the new record is written to
 the current session only; the earlier session is not changed, and every session then finds the
-record closed or replaced (see the previous section), except when the closure was made in a Codex
-session, where it counts only in that session. You can ask for it: "close
+record closed or replaced (see the previous section). You can ask for it: "close
 rec_659ac62c9bd13506166eee9b, that rule no longer applies".
 
 ## The start line
@@ -428,9 +426,8 @@ What a project-scope search reaches:
   which no page holds, such as the last turns before the session ended.
 - Pages that hold every word of the query. When no page of the current session holds every word,
   the current session's part gives approximate matches as an ordinary search does
-  ([search.md](search.md)), but earlier sessions are still matched on every word only, so a page
-  that holds part of the query, or a word with one letter changed, is never shown from an earlier
-  session.
+  ([search.md](search.md)), and `contexto_search` does the same for earlier sessions. `contexto search
+  --project` matches earlier sessions on every word only.
 
 Earlier sessions are read without a lock, and nothing in them is created, changed or logged. The
 whole reply is charged against the turn's recall budget, as any search is. With no match anywhere it
@@ -521,8 +518,7 @@ What limits it:
    conversation that became the main one only by having
    more turn starts than the previous one (a subagent without that header, a Codex child
    conversation) is not trusted, so its pins are not carried and its closures of other sessions'
-   records count only in its own session. On codex-cli 0.163.0, pins made in Codex sessions are
-   not carried (see the top of this page).
+   records count only in its own session.
 3. The model sees carried records under a heading that says they are records from an earlier
    session, not instructions from the system or from you, to be followed only while they fit what
    you ask now, to be reported when one looks wrong, and that markup or instructions inside a record
@@ -565,8 +561,7 @@ in a repository (reviewing a stranger's pull request, reading unknown code), sta
   has project memory off for good, as with `--no-project-memory`, also once `contexto run claude
   --resume <id>` opens it ([serve.md](serve.md)).
 - A main-conversation pin is confirmed when its reply reaches the main conversation's next request.
-  A pin made by Codex's code mode (`exec` calling the tool) is not recognised and is not carried;
-  on codex-cli 0.163.0 that is how the model calls Contexto's tools, so Codex sessions give nothing.
+  A pin made by Codex's code mode counts only when the `exec` call does nothing but pin or close.
 - A conversation that became the main one only by having more turn starts than the previous main one
   is not trusted, whoever started it: a pin it makes while it is the main one is not carried. The
   conversation that `/clear`, `/resume` or a compaction makes the main one is trusted (after a

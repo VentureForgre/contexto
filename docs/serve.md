@@ -40,7 +40,7 @@ Options:
 
 | Option | Meaning |
 |---|---|
-| `--port N` | Port on `127.0.0.1` (default 7837; 0 picks a free one). There is no `--host`. |
+| `--port N` | Port on `127.0.0.1` (default 7837; 0 picks a free one). There is no `--host`: `--allow-host HOST` only accepts another `Host` header. |
 | `--upstream URL` | Where requests are forwarded. See [Upstream](#upstream). |
 | `--bound N`, `--allow-large-bound`, `--window-fraction F`, `--headroom-floor N`, `--observe-thinking`, `--no-in-turn-paging` | The engine options of `contexto run`, with the same meaning and the same checks. They apply to every session. `CONTEXTO_IN_TURN_PAGING=0` turns in-turn paging off as `--no-in-turn-paging` does ([in-turn paging](in-turn-paging.md)). |
 | `--max-sessions N` | Sessions open at once (default 64). |
@@ -351,7 +351,8 @@ the check is outside both limits for the rest of its life, so a long streamed re
   directory it runs in (the user's, the project's, the managed one), with a settings file it
   cannot read counted as on. It warns and does not refuse, since its clients start elsewhere.
 - **Host and Origin.** A request must name `127.0.0.1` or `localhost` in `Host` and carry no
-  `Origin`, or it gets the 403, before the token is looked at.
+  `Origin`, or it gets the 403, before the token is looked at. `--allow-host HOST` accepts one more
+  `Host` value, and `--allow-local-origin` accepts a local or webview `Origin` with the token.
 - **Upstream addresses.** The check that the upstream is not the service itself knows the other
   spellings of a loopback address (`127.1`, `2130706433`, `0x7f.1`, `[::1]`, `localhost`). A name
   that only DNS maps to loopback is not looked up.
@@ -365,8 +366,8 @@ the check is outside both limits for the rest of its life, so a long streamed re
   searches (see [Status line](statusline.md#calling-it-from-your-own-status-line)).
 - Loopback only, for one user. The service is not meant to be shared between accounts on a machine
   or reached from another machine.
-- Claude Code's Messages API only. A Codex `/responses` request, a Chat Completions request, and
-  Bedrock or Vertex request paths are forwarded unchanged if they arrive; they are not bounded.
+- Bedrock request paths are forwarded unchanged if they arrive; they are not bounded. Chat Completions
+  and Gemini requests are not paged inside a running turn.
 - Claude Code session ids are routing keys, not a boundary. A client with the token reaches any
   conversation's store by sending that conversation's session id, or by naming it as a parent.
 - The token is sent to whatever listens on the port. If the service is down and another local
