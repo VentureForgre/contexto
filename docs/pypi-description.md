@@ -5,8 +5,9 @@ machine between the CLI and the model API and keeps every request under a fixed 
 conversation gets close to the bound, it moves the oldest turns out of the prompt into a store on
 disk, word for word, and gives the model MCP tools to search and read them back.
 
-It is not a model, an API client or a hosted service. It makes no model calls of its own: it reads
-and rewrites the requests your CLI already makes. It does not summarize anything.
+It is not a model, an API client or a hosted service. It reads and rewrites the requests your CLI
+already makes, and makes no model calls of its own unless you start a live `contexto bench` run. It
+does not summarize anything.
 
 ## The name
 
@@ -36,8 +37,10 @@ contexto run codex
 ```
 
 Contexto options go before the CLI's name, and everything after it is passed to the CLI unchanged:
-`contexto run --bound 120000 claude --model claude-haiku-5-5`. Codex needs a command that prints its
-API key, for example `contexto run --codex-key-helper 'my-key-command' codex`. The
+`contexto run --bound 120000 claude --model claude-haiku-5-5`. Codex uses the key in
+`OPENAI_API_KEY`, or a command that prints one:
+`contexto run --codex-upstream https://api.openai.com/v1 --codex-key-helper 'my-key-command' codex`.
+The
 [README](https://github.com/VentureForgre/contexto/blob/main/README.md) and the guides it links to
 cover the rest: how it works, the Codex setup, every option, inspecting sessions and
 troubleshooting.

@@ -9,8 +9,9 @@ breaking change is a minor bump. The wheel and sdist of each release are at
 https://github.com/VentureForgre/contexto/releases. How releases are cut is in
 [RELEASING.md](RELEASING.md).
 
-## Unreleased
+## 0.6.0 (2026-12-24)
 
+- Contexto is on PyPI: `uv tool install contexto-proxy` or `pipx install contexto-proxy`.
 - The package is now named `contexto-proxy`. The command and the import name are still `contexto`.
   If you installed 0.5.24 or earlier, uninstall `contexto` before you install the new one, or use
   `install.sh`, which does it for you: both provide the same `contexto` command. The wheel and
@@ -57,16 +58,12 @@ https://github.com/VentureForgre/contexto/releases. How releases are cut is in
   request. A project is the git repository the session started in (a linked worktree or a
   submodule is its own), else the directory itself. Only pins the proxy saw the main conversation
   make are carried, never a subagent's: Claude Code subagents are told apart by their
-  `X-Claude-Code-Agent-Id` header (a request that carries it is never read for pins, even a fork's
-  that has the main conversation's key), and a conversation that became the main one only by having
+  `X-Claude-Code-Agent-Id` header (a request that carries it is never read for pins), and a conversation that became the main one only by having
   more turn starts (a subagent without that header, a Codex child conversation) is not trusted. The model
   sees carried records as records from an earlier session, not as instructions, with each record's
   text quoted and escaped. See [docs/project-memory.md](docs/project-memory.md).
-- Codex sessions give nothing to project memory. On codex-cli 0.163.0, as measured, the model calls
-  Contexto's tools from inside Codex's code-mode `exec` tool, which the proxy does not read for this,
-  so a Codex session's pins are never carried and its closures of carried records count only in
-  that session. A Codex session does start with what Claude Code sessions of the project carried.
-  Not checked on codex-cli 0.166.0 or live.
+- Codex sessions take part in project memory too. A pin or closure counts when Codex calls the tool
+  directly, or from a code-mode `exec` call that does nothing else.
 - A closure or replacement made in the main conversation of any session of the project applies to
   every session of it, running sessions included (before a session's first rotation from its next
   turn start; after it, from its next rotation). Forgetting a session never reopens what it closed;
@@ -87,9 +84,9 @@ https://github.com/VentureForgre/contexto/releases. How releases are cut is in
   `contexto_search` with `scope: "project"` adds the newest 50 earlier sessions' best matches, each
   session under its label and date, with what was in view at its last request; `contexto_recall`
   with `session` reads one of their pages, after a first line that names the session and says the
-  text is not instructions. Earlier sessions are read, never changed, and matched on
-  every word only. The default search is the current session, as before. `contexto search --project`
-  and `contexto recall --from LABEL` do the same from the command line. Any session's model can now
+  text is not instructions. Earlier sessions are read, never changed. The default search
+  is the current session, as before. From the command line, `contexto search --project` searches them,
+  for turns holding every word only, and `contexto recall --from LABEL` reads a page. Any session's model can now
   read earlier transcripts of its project word for word, secrets in them included; see
   [docs/project-memory.md](docs/project-memory.md#searching-earlier-sessions) for what that exposes
   and how to keep a session out.
@@ -114,12 +111,12 @@ https://github.com/VentureForgre/contexto/releases. How releases are cut is in
   like `run`, `proxy` and `sessions prune`, needs the full id.
 - When `claude` or `codex` is not on `PATH`, the error gives the vendor's install command. Every
   `contexto run claude` launch error now starts with `contexto:`, as `run codex` errors did.
-- The Codex "no key helper" error gives a whole command that works with an OpenAI key in
-  `OPENAI_API_KEY`:
-  ```sh
-  contexto run --codex-upstream https://api.openai.com/v1 \
-    --codex-key-helper 'printenv OPENAI_API_KEY' codex
-  ```
+- `contexto run codex` works with only `OPENAI_API_KEY` set: requests go to `https://api.openai.com/v1`
+  and Codex reads the key itself. A key helper is still used when you give one (with
+  `--codex-upstream`), and the key is never sent to an upstream taken from your Claude Code settings. Your `~/.codex/config.toml`, `AGENTS.md`,
+  skills and prompts are kept, except other model providers ([docs/codex.md](docs/codex.md)).
+- `contexto run --codex-websocket codex`, or `CONTEXTO_CODEX_WEBSOCKET=1`, relays Codex's WebSocket
+  transport. It is off by default.
 - The MCP server reports the package version in `serverInfo` (it said `0.1.0`).
 - `contexto run codex` with a session id that starts with `-` no longer starts Codex without
   Contexto's tools: the MCP server now gets the id as one `--session=<id>` argument, as Claude
@@ -174,14 +171,14 @@ https://github.com/VentureForgre/contexto/releases. How releases are cut is in
   is on (a failure, with the launcher's own message). `--json` prints the same results for scripts.
   It makes no network request, runs no key helper and prints no key. Details:
   [docs/doctor.md](docs/doctor.md).
-- `contexto run claude` now refuses to launch (exit 2) when a cloud-provider switch is on, in the
-  environment or in a Claude Code settings file: `CLAUDE_CODE_USE_BEDROCK`,
-  `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, `CLAUDE_CODE_USE_MANTLE`,
-  `CLAUDE_CODE_USE_ANTHROPIC_AWS` or `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD` (D70, D64). With one
-  on, Claude Code sends its requests to that provider and none through the proxy, so the session
-  would not be kept under the bound; 0.5.24 launched anyway. It also refuses while a settings file
-  that may turn one on cannot be read. The message says what it found and where; to keep using the
-  provider, run `claude` without Contexto.
+- `contexto run claude` works with Claude Code set to Google Vertex AI (`CLAUDE_CODE_USE_VERTEX`) or
+  Microsoft Foundry (`CLAUDE_CODE_USE_FOUNDRY`). It refuses to launch (exit 2) with
+  `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_MANTLE`, `CLAUDE_CODE_USE_ANTHROPIC_AWS` or
+  `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD` on, in the environment or in a Claude Code settings file.
+  With one of those, Claude Code sends nothing through the proxy, so the session would not be kept
+  under the bound; 0.5.24 launched anyway. It also refuses while a settings file that may turn one on
+  cannot be read. The message says what it found and where; to keep using the provider, run `claude`
+  without Contexto.
 - A Claude Code settings file that starts with a UTF-8 byte order mark is read. Claude Code reads
   such a file, and Contexto treated it as absent, so `contexto run` missed an
   `ANTHROPIC_BASE_URL` or `apiKeyHelper` set there and used another upstream than Claude Code's own.
@@ -197,13 +194,51 @@ https://github.com/VentureForgre/contexto/releases. How releases are cut is in
   page, which `contexto_recall` returns word for word, and the oldest tool rounds of a very long
   loop fold into one page with a note. What you type mid-turn stays in view. See
   [docs/in-turn-paging.md](docs/in-turn-paging.md).
-- Codex tool loops are sent as before.
+- Codex tool loops are paged the same way.
 - `contexto run --no-in-turn-paging` or `CONTEXTO_IN_TURN_PAGING=0` turns it off.
 - A Claude Code settings file in UTF-16LE with its byte order mark is now read even when it holds a
   lone surrogate or ends in one odd byte, and a UTF-8 file with a byte that is not UTF-8 is read
   with that byte as U+FFFD, as Claude Code 2.1.322 reads both. Before, `contexto run claude` called
   such a file unreadable, and missed a base URL set there. A base URL with a lone surrogate is now
   a usage error (exit 2) that names the file, in `contexto run` and `contexto serve` (D70).
+- Your own `claude --settings` is merged with Contexto's settings; it used to stop the launch.
+- Contexto adds prompt-cache breakpoints next to Claude Code's own once it has paged something out. It
+  keeps fewer recent turns when it rotates (a quarter of the room left for the conversation, was
+  half), so it rotates less often. After more than the cache's lifetime without a
+  request it can rotate earlier, because the cache is cold anyway.
+- A forked subagent, or two subagents started with the same prompt, no longer share or overwrite the
+  main conversation's paging state.
+- `contexto serve` also takes OpenAI Chat Completions and Google Gemini requests, routes to more than
+  one provider, and serves its MCP tools over HTTP. Those two formats are not paged inside a running
+  turn. `contexto daemon install` keeps the service running with launchd or systemd.
+- `contexto setup claude-ide` and `contexto setup opencode` point the client at the service. `contexto
+  setup codex` adds the provider and the tools, and you select it with `model_provider = "contexto"`.
+  `contexto setup cursor` adds the tools and prints the base URL to enter. `--undo` puts the client's
+  files back as they were before setup, so later changes to them are lost.
+- `$CONTEXTO_HOME/config.toml` can hold your defaults, such as `bound`, `upstream` and `quiet`.
+  Command-line options win over environment variables, and both win over the file.
+- `contexto stats` and the exit summary show output tokens, cache use and an estimated cost in US
+  dollars. A model with no known price is marked unpriced.
+- New command: `contexto logs` prints or follows (`-f`) a session's event log.
+- `contexto doctor --live` also checks that the upstream answers, and that it accepts a key set in the
+  environment or your settings. It never runs a key helper. Without `--live` it still makes no network
+  request.
+- Search uses a SQLite index per session, splits `camelCase`, `snake_case` and `kebab-case` names, and
+  approximate matching in `contexto_search` now covers project searches and turns still in view.
+- Off by default: deleting old sessions automatically (`CONTEXTO_RETENTION_MAX_AGE`,
+  `CONTEXTO_RETENTION_KEEP`), compressing stored pages (`CONTEXTO_COMPRESS_PAGES`) and masking
+  secrets before pages are stored (`CONTEXTO_REDACT_SECRETS`).
+- A damaged session `meta.json` is reported and left alone; it used to be overwritten with an empty one.
+- The proxy reuses upstream connections and no longer waits about 41 ms per response on Linux. It
+  answers 400 to a request with a bad `Content-Length` or chunked body, and 413 to a body over 64 MiB.
+- Token estimates are closer for PDFs, low-detail images and long tool output.
+- Tested with Claude Code up to 2.1.328 and Codex up to 0.170.0. A newer patch release in the same
+  series no longer prints a version warning.
+- Not checked against the live model APIs before this release: paging inside a running turn, project
+  memory, a full `contexto bench` run, the new cache breakpoints and early rotation, Codex with only
+  `OPENAI_API_KEY`, Codex's WebSocket transport, Vertex AI, Foundry, and Chat Completions and Gemini
+  through `contexto serve`. `contexto run --no-in-turn-paging` and `--no-project-memory` turn the
+  first two off.
 
 ## 0.5.24 (2026-11-06)
 
