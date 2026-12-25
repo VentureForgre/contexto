@@ -39,7 +39,8 @@ contexto run codex
 Contexto options go before the CLI's name, and everything after it is passed to the CLI unchanged:
 `contexto run --bound 120000 claude --model claude-haiku-5-5`. Codex uses the key in
 `OPENAI_API_KEY`, or a command that prints one:
-`contexto run --codex-key-helper 'my-key-command' codex`. The
+`contexto run --codex-upstream https://api.openai.com/v1 --codex-key-helper 'my-key-command' codex`.
+The
 [README](https://github.com/VentureForgre/contexto/blob/main/README.md) and the guides it links to
 cover the rest: how it works, the Codex setup, every option, inspecting sessions and
 troubleshooting.
